@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Bagian A: halaman latihan Bootstrap
+Route::get('/latihan', function () {
+    return view('latihan');            // resources/views/latihan.blade.php
+});
+
+// Bagian B: website Toko Buku LnT (pakai Blade)
+Route::get('/', function () {
+    return view('home');               // resources/views/home.blade.php
+});
+
+Route::get('/about', function () {
+    return view('about');
+});
+
+Route::get('/contact', function () {
+    return view('contact');
+});
+
+// Nerima kiriman form contact (buat demo @csrf)
+Route::post('/contact', function () {
+    return 'Pesan kamu udah kekirim! Makasih ya 🙌';
+});

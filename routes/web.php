@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ItemsController;
 use Illuminate\Support\Facades\Route;
 
 // Bagian A: halaman latihan Bootstrap
@@ -24,3 +25,8 @@ Route::get('/contact', function () {
 Route::post('/contact', function () {
     return 'Pesan kamu udah kekirim! Makasih ya 🙌';
 });
+
+//CRUD
+Route::get("/items", [ItemsController::class, "index"]);
+Route::get("/items/create", [ItemsController::class, "create"]);
+Route::post("/items/create", [ItemsController::class, "createItemHandler"]);

@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Items;
+use Illuminate\Http\Request;
+
+class ItemsController extends Controller
+{
+    public function create(){
+        return view("create");
+    }
+
+    public function createItemHandler(Request $request){
+        $request->validate([
+            "name" => "required|string|min:5|unique:items,name",
+            "description" => "nullable|string",
+            "stock" => "required|integer|min:0"
+        ]);
+
+        Items::create([
+            "name" => $request->name,
+            "description" => $request->description,
+            "stock" => $request->stock
+        ]);
+
+        return redirect("/items");
+    }
+
+    public function index(){
+        $itemsList = Items::all();
+        return view("index", compact("itemsList"));
+    }
+}
